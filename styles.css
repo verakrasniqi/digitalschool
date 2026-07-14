@@ -5,24 +5,38 @@
     box-sizing: border-box;
 }
 
+/* Color Palette */
+:root {
+    --primary: #0A1F44;       /* Deep space blue */
+    --secondary: #00B4D8;     /* Bright cyan */
+    --accent: #FF6B6B;        /* Coral accent */
+    --bg-light: #F0F4F8;      /* Light page background */
+    --bg-card: #FFFFFF;       /* Card background */
+    --text-dark: #212529;     /* Dark text */
+    --text-light: #FFFFFF;    /* Light text */
+}
+
+/* Dark mode overrides */
+body.dark-mode {
+    --bg-light: #121212;
+    --bg-card: #1E1E1E;
+    --text-dark: #E0E0E0;
+    --text-light: #FFFFFF;
+}
+
+/* Base styles */
 body {
     font-family: Arial, sans-serif;
     line-height: 1.6;
-    color: #333;
-    background-color: #f4f4f4;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
     transition: background 0.3s, color 0.3s;
-}
-
-/* Dark mode */
-body.dark-mode {
-    background-color: #121212;
-    color: #e0e0e0;
 }
 
 /* Top Section */
 .top-section {
-    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-    color: white;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: var(--text-light);
     text-align: center;
     padding: 60px 20px;
     position: relative;
@@ -42,11 +56,11 @@ body.dark-mode {
 /* Hero image */
 .hero-img {
     width: 100%;
-    max-width: 1000px;
-    margin: 20px auto 0;
-    display: block;
+    max-width: 1200px;
+    height: auto;
+    margin-top: 30px;
     border-radius: 8px;
-    opacity: 0.9;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 /* Middle Section */
@@ -57,21 +71,27 @@ body.dark-mode {
 }
 
 .content {
-    background: white;
+    background: var(--bg-card);
     margin: 20px 0;
     padding: 30px;
     border-radius: 8px;
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    transition: transform 0.2s;
+    transition: background 0.3s, box-shadow 0.3s;
 }
 
-.content:hover {
-    transform: translateY(-5px);
+body.dark-mode .content {
+    background: var(--bg-card);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
 }
 
 .content h2 {
-    color: #2c3e50;
+    color: var(--primary);
     margin-bottom: 15px;
+    font-size: 2rem;
+}
+
+body.dark-mode .content h2 {
+    color: var(--secondary);
 }
 
 .content p, .content ul {
@@ -82,18 +102,21 @@ body.dark-mode {
     padding-left: 20px;
 }
 
-/* Images inside content */
+/* Content images */
 .content-img {
     width: 100%;
+    max-width: 600px;
     height: auto;
-    border-radius: 8px;
-    margin: 15px 0;
+    display: block;
+    margin: 15px auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
 }
 
 /* Bottom Section */
 .bottom-section {
-    background: #2c3e50;
-    color: white;
+    background: var(--primary);
+    color: var(--text-light);
     text-align: center;
     padding: 20px;
     font-size: 0.9rem;
@@ -111,3 +134,5 @@ body.dark-mode {
         padding: 20px;
     }
 }
+
+/* Dark mode toggle button (added by script.js) */
