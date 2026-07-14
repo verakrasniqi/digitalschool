@@ -1,0 +1,109 @@
+/* styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f4f4f4;
+    transition: background 0.3s, color 0.3s;
+}
+
+/* Dark mode */
+body.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+/* Top Section */
+.top-section {
+    background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    transition: background 0.3s;
+}
+
+body.dark-mode .top-section {
+    background: linear-gradient(135deg, #8a2be2, #4b0082);
+}
+
+.top-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.top-section p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Middle Section */
+.middle-section {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.content {
+    background: white;
+    margin: 20px 0;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: background 0.3s, box-shadow 0.3s;
+}
+
+body.dark-mode .content {
+    background: #1e1e1e;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    color: #e0e0e0;
+}
+
+.content h2 {
+    color: #2c3e50;
+    margin-bottom: 15px;
+}
+
+body.dark-mode .content h2 {
+    color: #ffffff;
+}
+
+.content p, .content ul {
+    margin-bottom: 15px;
+}
+
+.content ul {
+    padding-left: 20px;
+}
+
+/* Bottom Section */
+.bottom-section {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.9rem;
+    transition: background 0.3s;
+}
+
+body.dark-mode .bottom-section {
+    background: #1a1a1a;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .top-section h1 {
+        font-size: 2.2rem;
+    }
+    .middle-section {
+        padding: 20px;
+    }
+    .content {
+        padding: 20px;
+    }
+}
